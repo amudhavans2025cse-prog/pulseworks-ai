@@ -21,6 +21,9 @@ const AppLayout = () => {
             <NavLink to="/user" className={navLinkClass}>
               Users
             </NavLink>
+            <NavLink to="/workspaces" className={navLinkClass}>
+              Workspaces
+            </NavLink>
           </nav>
         </aside>
         <div className="min-w-0 flex-1 overflow-x-hidden">

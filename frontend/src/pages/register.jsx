@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-const API_URL = "http://localhost:3000/api/auth/register";
+const API_URL = "/api/auth/register";
 
 const registerSchema = z.object({
   name: z.string().trim().min(1, "Name is required."),

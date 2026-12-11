@@ -39,7 +39,7 @@ describe("Auth pages API integration", () => {
 
     await waitFor(() => {
       expect(axios.post).toHaveBeenCalledWith(
-        "http://localhost:3000/api/auth/login",
+        "/api/auth/login",
         { email: "alex@college.edu", password: "password123" }
       );
     });
@@ -106,7 +106,7 @@ describe("Auth pages API integration", () => {
 
     await waitFor(() => {
       expect(axios.post).toHaveBeenCalledWith(
-        "http://localhost:3000/api/auth/register",
+        "/api/auth/register",
         {
           name: "Alex",
           email: "alex@college.edu",

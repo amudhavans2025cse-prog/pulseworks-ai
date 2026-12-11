@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 import api from "../api";
 
 describe("Frontend Axios API client (src/api.js)", () => {
-  test("configures baseURL to backend server", () => {
-    expect(api.defaults.baseURL).toBe("http://localhost:3000");
+  test("uses same-origin API requests for reverse-proxy deployments", () => {
+    expect(api.defaults.baseURL).toBe("/");
   });
 
   test("attaches Bearer token from localStorage on outgoing requests", async () => {

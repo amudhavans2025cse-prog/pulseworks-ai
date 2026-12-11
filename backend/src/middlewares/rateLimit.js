@@ -6,7 +6,7 @@ const aiRateLimiter = rateLimit({
     keyGenerator: (req)=>{
         return req.user.userId;
     },
-    handler: (res)=>{
+    handler: (_req, res)=>{
         res.status(429).json({message:"Too many requests, please try again later"});
     }
 })

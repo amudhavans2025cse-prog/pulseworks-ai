@@ -84,7 +84,7 @@ const Workspaces = () => {
     import("socket.io-client")
       .then(({ io }) => {
         if (!active) return;
-        socket = io("http://localhost:3000", {
+        socket = io({
           auth: { token: localStorage.getItem("token") },
         });
         socket.on("connect", () => {

@@ -14,7 +14,7 @@ vi.mock("axios", () => ({
   },
 }));
 
-const API_URL = "http://localhost:3000/api/users";
+const API_URL = "/api/users";
 
 describe("User component API integration", () => {
   beforeEach(() => {
