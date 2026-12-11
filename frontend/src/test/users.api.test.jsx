@@ -2,10 +2,10 @@ import { describe, expect, test, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import axios from "axios";
+import api from "../api";
 import User from "../components/User";
 
-vi.mock("axios", () => ({
+vi.mock("../api", () => ({
   default: {
     get: vi.fn(),
     post: vi.fn(),
@@ -22,7 +22,7 @@ describe("User component API integration", () => {
   });
 
   test("fetches and renders users from GET /api/users", async () => {
-    axios.get.mockResolvedValueOnce({
+    api.get.mockResolvedValueOnce({
       data: [
         {
           id: 1,
@@ -39,7 +39,7 @@ describe("User component API integration", () => {
       </MemoryRouter>
     );
 
-    expect(axios.get).toHaveBeenCalledWith(API_URL);
+    expect(api.get).toHaveBeenCalledWith(API_URL);
     expect(await screen.findByText("Bala")).toBeInTheDocument();
     expect(screen.getByText("bala@gmail.com")).toBeInTheDocument();
   });
@@ -48,8 +48,8 @@ describe("User component API integration", () => {
     const user = userEvent.setup();
     vi.spyOn(window, "confirm").mockReturnValue(true);
 
-    axios.get.mockResolvedValueOnce({ data: [] });
-    axios.post.mockResolvedValueOnce({
+    api.get.mockResolvedValueOnce({ data: [] });
+    api.post.mockResolvedValueOnce({
       data: [
         {
           id: 3,
@@ -59,7 +59,7 @@ describe("User component API integration", () => {
         },
       ],
     });
-    axios.put.mockResolvedValueOnce({
+    api.put.mockResolvedValueOnce({
       data: {
         Updateduser: {
           id: 3,
@@ -69,7 +69,7 @@ describe("User component API integration", () => {
         },
       },
     });
-    axios.delete.mockResolvedValueOnce({
+    api.delete.mockResolvedValueOnce({
       data: { users: [] },
     });
 
@@ -88,7 +88,7 @@ describe("User component API integration", () => {
     await user.click(screen.getByRole("button", { name: "Save user" }));
 
     await waitFor(() => {
-      expect(axios.post).toHaveBeenCalledWith(API_URL, {
+      expect(api.post).toHaveBeenCalledWith(API_URL, {
         username: "Sam",
         email: "sam@example.com",
         phonenumber: "9876543210",
@@ -103,7 +103,7 @@ describe("User component API integration", () => {
     await user.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() => {
-      expect(axios.put).toHaveBeenCalledWith(`${API_URL}/3`, {
+      expect(api.put).toHaveBeenCalledWith(`${API_URL}/3`, {
         username: "Samuel",
         email: "sam@example.com",
         phonenumber: "9876543210",
@@ -113,13 +113,13 @@ describe("User component API integration", () => {
 
     await user.click(screen.getByRole("button", { name: "Delete" }));
     await waitFor(() => {
-      expect(axios.delete).toHaveBeenCalledWith(`${API_URL}/3`);
+      expect(api.delete).toHaveBeenCalledWith(`${API_URL}/3`);
     });
     expect(await screen.findByText("No users yet.")).toBeInTheDocument();
   });
 
   test("displays error message when GET /api/users fails", async () => {
-    axios.get.mockRejectedValueOnce({
+    api.get.mockRejectedValueOnce({
       response: { data: { message: "Server error" } },
     });
 

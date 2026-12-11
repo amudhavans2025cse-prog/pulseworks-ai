@@ -24,6 +24,17 @@ MongoDB URI.
 
 Do not commit either `.env` file. The examples contain placeholders only.
 
+## Deploy the frontend to Vercel
+
+Set the Vercel frontend project's `VITE_API_URL` environment variable to the
+backend origin, for example `https://your-backend.onrender.com`. Do not include
+`/api` or a trailing slash. Vite embeds this value at build time, so redeploy
+after changing it. Set the backend's `FRONTEND_URL` on Render to the frontend's
+exact public origin.
+
+For local Vite development, leave `VITE_API_URL` empty to use the configured
+proxy to `http://localhost:3000`.
+
 ## Run locally
 
 ```powershell

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import api from "../api";
+import api, { API_URL } from "../api";
 
 const Workspaces = () => {
   const [workspaces, setWorkspaces] = useState([]);
@@ -84,7 +84,7 @@ const Workspaces = () => {
     import("socket.io-client")
       .then(({ io }) => {
         if (!active) return;
-        socket = io({
+        socket = io(API_URL === "/" ? undefined : API_URL, {
           auth: { token: localStorage.getItem("token") },
         });
         socket.on("connect", () => {

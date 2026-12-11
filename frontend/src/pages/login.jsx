@@ -1,8 +1,8 @@
-import axios from "axios";
 import { Link, useLocation, useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import api from "../api";
 
 const API_URL = "/api/auth/login";
 
@@ -28,7 +28,7 @@ const Login = () => {
     clearErrors("root");
 
     try {
-      const { data } = await axios.post(API_URL, formData);
+      const { data } = await api.post(API_URL, formData);
       localStorage.setItem("token", data.token);
       const returnTo = location.state?.from?.pathname;
       navigate(typeof returnTo === "string" ? returnTo : "/tasks", {

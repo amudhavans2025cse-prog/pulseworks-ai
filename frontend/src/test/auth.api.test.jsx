@@ -2,11 +2,11 @@ import { describe, expect, test, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
-import axios from "axios";
+import api from "../api";
 import Login from "../pages/login";
 import Register from "../pages/register";
 
-vi.mock("axios", () => ({
+vi.mock("../api", () => ({
   default: {
     post: vi.fn(),
   },
@@ -20,7 +20,7 @@ describe("Auth pages API integration", () => {
 
   test("Login submits credentials to /api/auth/login, stores token, and navigates to /tasks", async () => {
     const user = userEvent.setup();
-    axios.post.mockResolvedValueOnce({
+    api.post.mockResolvedValueOnce({
       data: { token: "jwt-123", user: { name: "Alex" } },
     });
 
@@ -38,7 +38,7 @@ describe("Auth pages API integration", () => {
     await user.click(screen.getByRole("button", { name: "Log in" }));
 
     await waitFor(() => {
-      expect(axios.post).toHaveBeenCalledWith(
+      expect(api.post).toHaveBeenCalledWith(
         "/api/auth/login",
         { email: "alex@college.edu", password: "password123" }
       );
@@ -49,7 +49,7 @@ describe("Auth pages API integration", () => {
 
   test("Login displays API error message when authentication fails", async () => {
     const user = userEvent.setup();
-    axios.post.mockRejectedValueOnce({
+    api.post.mockRejectedValueOnce({
       response: { data: { message: "Invalid email or password" } },
     });
 
@@ -84,12 +84,12 @@ describe("Auth pages API integration", () => {
 
     expect(await screen.findByText("Email is required.")).toBeInTheDocument();
     expect(screen.getByText("Password is required.")).toBeInTheDocument();
-    expect(axios.post).not.toHaveBeenCalled();
+    expect(api.post).not.toHaveBeenCalled();
   });
 
   test("Register submits new account to /api/auth/register and renders confirmation", async () => {
     const user = userEvent.setup();
-    axios.post.mockResolvedValueOnce({
+    api.post.mockResolvedValueOnce({
       data: { message: "Account created" },
     });
 
@@ -105,7 +105,7 @@ describe("Auth pages API integration", () => {
     await user.click(screen.getByRole("button", { name: "Create workspace" }));
 
     await waitFor(() => {
-      expect(axios.post).toHaveBeenCalledWith(
+      expect(api.post).toHaveBeenCalledWith(
         "/api/auth/register",
         {
           name: "Alex",
@@ -121,7 +121,7 @@ describe("Auth pages API integration", () => {
 
   test("Register displays API error message on failure", async () => {
     const user = userEvent.setup();
-    axios.post.mockRejectedValueOnce({
+    api.post.mockRejectedValueOnce({
       response: { data: { message: "Email already exists" } },
     });
 

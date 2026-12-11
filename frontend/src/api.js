@@ -1,6 +1,9 @@
 import axios from "axios"
 
-export const API_URL = (import.meta.env.VITE_API_URL).replace(/\/$/, " https://pulseworks-ai-2-a1mw.onrender.com")
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim()
+export const API_URL = configuredApiUrl
+    ? configuredApiUrl.replace(/\/+$/, "")
+    : "/"
 
 const api = axios.create({ baseURL: API_URL })
 
