@@ -89,7 +89,7 @@ router.get('/',(req,res)=>{
         console.log('err =>',err)
         res.status(400).json(err)
     })
-});
+})
 
 router.get('/:id',(req,res)=>{
     if(!mongoose.isValidObjectId(req.params.id)){
@@ -105,7 +105,7 @@ router.get('/:id',(req,res)=>{
         console.error("Could not load task details:",error.message)
         res.status(500).json({message:"Unable to load task details."})
     })
-});
+})
 
 router.post("/:id/attachments",parseAttachments,async(req,res)=>{
     if(!req.files?.length){
@@ -203,7 +203,7 @@ router.delete('/:id',(req,res)=>{
     }).catch((err)=>{
         res.status(400).json({error: err})
     })
-});
+})
 
 router.put("/:id", (req, res) => {
   Task.findByIdAndUpdate(
@@ -219,12 +219,12 @@ router.put("/:id", (req, res) => {
       res.json({
         message: "Task updated successfully",
         task: result
-      });
+      })
     })
     .catch((err) => {
       res.status(400).json({ error: err.message });
-    });
-});
+    })
+})
 
 
-export default router;
+export default router
