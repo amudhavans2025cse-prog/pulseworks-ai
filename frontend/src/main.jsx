@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { BrowserRouter, Route, Routes } from 'react-router'
-import App from './App.jsx'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import User from './components/User.jsx'
 import Tasks from './components/Tasks.jsx'
 import TaskDetails from './components/TaskDetails.jsx'
@@ -20,7 +19,7 @@ createRoot(document.getElementById('root')).render(
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          <Route path="/" element={<App />} />
+          <Route path="/" element={<Navigate to="/tasks" replace />} />
           <Route path="user" element={<User />} />
           <Route path="tasks" element={<Tasks />} />
           <Route path="tasks/:taskId" element={<TaskDetails />} />
